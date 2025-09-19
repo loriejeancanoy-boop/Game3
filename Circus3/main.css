@@ -1,0 +1,230 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ffd93d 25%, #6bcf7f 50%, #4d9de0 75%, #ff6b6b 100%);
+    color: #fff;
+    font-family: 'Arial Black', Arial, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    animation: carnivalColors 8s ease-in-out infinite;
+}
+
+@keyframes carnivalColors {
+    0%, 100% { background: linear-gradient(135deg, #ff6b6b 0%, #ffd93d 25%, #6bcf7f 50%, #4d9de0 75%, #ff6b6b 100%); }
+    50% { background: linear-gradient(135deg, #4d9de0 0%, #ff6b6b 25%, #ffd93d 50%, #6bcf7f 75%, #4d9de0 100%); }
+}
+
+#gameContainer {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#firstScreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+    max-width: 600px;
+    margin: 20px;
+    border: 3px solid #ffd93d;
+    box-shadow: 0 0 20px rgba(255, 217, 61, 0.5);
+}
+
+#startButton, #playAgainButton, #nextRoundButton, #newGameButton {
+    background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+    border: 2px solid #ffd93d;
+    text-transform: uppercase;
+    margin: 5px;
+}
+
+#startButton:hover, #playAgainButton:hover, #nextRoundButton:hover, #newGameButton:hover {
+    background: linear-gradient(45deg, #ffd93d, #ff6b6b);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+#secondScreen {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+#gameStatus {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #FFF;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px;
+    border-radius: 15px;
+    z-index: 10;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    border: 2px solid #ffd93d;
+}
+
+#gameStatus div {
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+#powerMeter {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px;
+    border-radius: 15px;
+    z-index: 10;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    border: 2px solid #ffd93d;
+    width: 150px;
+}
+
+#powerLabel {
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+#powerBar {
+    width: 100%;
+    height: 20px;
+    background: #333;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #666;
+}
+
+#powerFill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4CAF50, #FFC107, #FF5722);
+    transition: width 0.1s ease;
+    border-radius: 8px;
+}
+
+#gameCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+}
+
+#roundCompletePopup, #gameOverPopup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#roundCompleteContent, #gameOverContent {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ffd93d 50%, #6bcf7f 100%);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    border: 4px solid #ffd93d;
+    box-shadow: 0 10px 30px rgba(255, 217, 61, 0.5);
+}
+
+#roundCompleteContent h2, #gameOverContent h2 {
+    margin-bottom: 20px;
+    color: #fff;
+    font-size: 32px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+    text-transform: uppercase;
+}
+
+#roundCompleteContent p, #gameOverContent p {
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+#mobileControls {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+}
+
+#aimButton {
+    background: linear-gradient(45deg, #4ecdc4, #44a08d);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(78, 205, 196, 0.4);
+    min-width: 300px;
+    text-align: center;
+    border: 2px solid #ffd93d;
+    text-transform: uppercase;
+    user-select: none;
+}
+
+@media (max-width: 768px) {
+    #gameplayText {
+        font-size: 14px;
+    }
+    
+    #startButton {
+        padding: 12px 24px;
+        font-size: 16px;
+    }
+    
+    #gameStatus, #powerMeter {
+        font-size: 14px;
+        padding: 10px;
+    }
+    
+    #firstScreen {
+        margin: 10px;
+        padding: 15px;
+    }
+    
+    #gameCanvas {
+        cursor: default;
+    }
+    
+    #mobileControls {
+        display: block !important;
+    }
+}

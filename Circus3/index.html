@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carnival Ring Toss</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <!-- First Screen -->
+        <div id="firstScreen">
+            <h2 style="width: 100%; text-align: center; margin: 0 0 20px;">🎪 Carnival Ring Toss 🎪</h2>
+            
+            <h3 style="width: 80%; text-align: left; margin: 0 auto 10px;">Game Introduction</h3>
+            <h4 style="width: 80%; text-align: left; margin: 0 auto 20px;">
+                Step right up to the classic carnival ring toss! Aim carefully and toss your rings to land them 
+                on the pegs. Different colored pegs have different point values. Can you become the ring toss champion?
+            </h4>
+            
+            <h3 style="width: 80%; text-align: left; margin: 0 auto 10px;">How to Play</h3>
+            <h4 style="width: 80%; text-align: left; margin: 0 auto 20px;" id="gameplayText">
+                Click and drag to aim your ring, then release to throw! Land rings on pegs to score points. 
+                Gold pegs = 100 points, Silver pegs = 50 points, Bronze pegs = 25 points. You have 10 rings per round!
+            </h4>
+            
+            <button id="startButton">Start Tossing!</button>
+        </div>
+
+        <!-- Second Screen (Game) -->
+        <div id="secondScreen" style="display: none;">
+            <!-- Game Status -->
+            <div id="gameStatus">
+                <div>Score: <span id="score">0</span></div>
+                <div>Rings Left: <span id="ringsLeft">10</span></div>
+                <div>Round: <span id="round">1</span></div>
+                <div>Best Score: <span id="bestScore">0</span></div>
+            </div>
+
+            <!-- Power Meter -->
+            <div id="powerMeter">
+                <div id="powerLabel">Power</div>
+                <div id="powerBar">
+                    <div id="powerFill"></div>
+                </div>
+            </div>
+
+            <!-- Game Canvas -->
+            <canvas id="gameCanvas"></canvas>
+
+            <!-- Mobile Controls -->
+            <div id="mobileControls" style="display: none;">
+                <div id="aimButton">DRAG TO AIM & RELEASE TO THROW</div>
+            </div>
+        </div>
+
+        <!-- Round Complete Popup -->
+        <div id="roundCompletePopup" style="display: none;">
+            <div id="roundCompleteContent">
+                <h2>Round Complete!</h2>
+                <p>Round Score: <span id="roundScore">0</span></p>
+                <p>Total Score: <span id="totalScore">0</span></p>
+                <p id="bonusText"></p>
+                <button id="nextRoundButton">Next Round</button>
+                <button id="newGameButton">New Game</button>
+            </div>
+        </div>
+
+        <!-- Game Over Popup -->
+        <div id="gameOverPopup" style="display: none;">
+            <div id="gameOverContent">
+                <h2>Game Over</h2>
+                <p>Final Score: <span id="finalScore">0</span></p>
+                <p>Rounds Completed: <span id="finalRounds">0</span></p>
+                <p id="performanceText">Great tossing!</p>
+                <button id="playAgainButton">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
